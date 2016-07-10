@@ -50,3 +50,26 @@ PLPlayerKit 是一个适用于 iOS 的 HLS 及 RTMP 播放 SDK，可高度定制
 
 - 已经注册七牛帐号
 - 通过[官网](https://portal.qiniu.com)申请并已开通直播权限 
+
+<a name="3.3"></a>
+##3.3 版本升级需知
+
+<a name="3.3.1"></a>
+###3.3.1 符号重复引起的崩溃
+- PLPlayerKit 从 v2.1.3 开始使用 ffmpeg 。
+- 会与其它同样使用 ffmpeg 的音视频 SDK 产生符号重复。某些情况下 Xcode Build 时，不会提示符号重复。但程序运行时，会出现崩溃。
+- 在 Build Settings => Other Linker Flags 中添加 -all_load 先项，将使 Xcode Build 时，提示符号重复。 根据提示可以发现与哪个 SDK 有符号冲突。
+
+<a name="3.3.2"></a>
+###3.3.2 打印级别
+- PLPLayerKit 从 v2.2.1 开始提供 SDK 日志级别设置。
+- 通过 PLPlayerOption 中 PLPlayerOptionKeyLogLevel 选项设置。分为 kPLLogWarning， kPLLogInfo， kPLLogVerbose 三个级别，默认为 kPLLogWarning。
+- APP 发布时使用 KPLLogWarning 减少打印。
+
+提交 SDK 问题时，请使用 kPLLogInfo ，记录日志，提供给 SDK 开发人员分析定位问题。
+
+<a name="3.3.3"></a>
+###3.3.3 DNS 解析 
+- PLPLayerKit 从 v2.2.1 开始使用 HappyDNS 做 DNS 解析。
+- 如果你期望自己配置 dns 解析的规则，可以通过传递自己定义的 dns manager 来做 dns 查询。 通过 PLPlayerOption 中 PLPlayerOptionKeyDNSManager 选项设置。
+- 如果你对 dns 解析部分不清楚，建议使用默认规则。
