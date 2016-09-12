@@ -33,7 +33,7 @@ PLPlayerKit 是一个适用于 iOS 的 HLS 及 RTMP 播放 SDK，可高度定制
 #2 阅读对象
 
 本文档为技术文档，需要阅读者：
-  - 具有基本的 Android 开发能力
+  - 具有基本的 iOS 开发能力
   - 准备接入七牛云直播
 
 <a name="3"></a>
